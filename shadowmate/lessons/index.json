@@ -2,11 +2,27 @@
   "format": 1,
   "packs": [
     {
-      "locale": "ja-JP",
+      "locale": "es-MX",
       "rev": 1,
-      "file": "ja-JP.r1.json",
-      "sha256": "d154518202e765868c16b51d3c357dfb49e22fff3a47e53db32c9429d0855fa4",
-      "bytes": 262564,
+      "file": "es-MX.r1.json",
+      "sha256": "99a4ccb7d7e73978c7461b283104d83940a9b28da9fff4eca862bc5f3252a1d4",
+      "bytes": 435838,
+      "format": 1
+    },
+    {
+      "locale": "fr-FR",
+      "rev": 1,
+      "file": "fr-FR.r1.json",
+      "sha256": "15699c0914a64ee55f1b03016e7ea65de8a73c41fde33a65d26dcbe254491154",
+      "bytes": 418299,
+      "format": 1
+    },
+    {
+      "locale": "ja-JP",
+      "rev": 2,
+      "file": "ja-JP.r2.json",
+      "sha256": "acfa63b5aff2f5e50d994f3d95d518bc6278f3216ed61227d972ca0fd49e15cb",
+      "bytes": 416160,
       "format": 1
     }
   ]
