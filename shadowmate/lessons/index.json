@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "packs": [
+    {
+      "locale": "ja-JP",
+      "rev": 1,
+      "file": "ja-JP.r1.json",
+      "sha256": "d154518202e765868c16b51d3c357dfb49e22fff3a47e53db32c9429d0855fa4",
+      "bytes": 262564,
+      "format": 1
+    }
+  ]
+}
