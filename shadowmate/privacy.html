@@ -10,11 +10,11 @@
   <main>
     <p class="nav"><a href="./">Back</a> · <a href="privacy-ja.html">日本語</a></p>
     <h1>Privacy Policy</h1>
-    <p>Last updated: November 24, 2026</p>
+    <p>Last updated: November 30, 2026</p>
     <p>This page explains what information ShadowMate, an app for shadowing practice with your own audio and video files, handles and how. ShadowMate does not collect or send your name, email address, audio, or transcripts. To improve the app, it collects anonymous usage counts. For people who use it for free, it also shows ads.</p>
 
     <h2>What we collect (usage counts)</h2>
-    <p>To improve the app, ShadowMate sends anonymous usage counts to the analytics service TelemetryDeck (Germany). Examples: a file was opened, a transcription was made, an A-B loop was set, the speaking pause was used, a practice comparison was made, the names of buttons that were used, the purchase screen was shown, the result of a purchase, and a short reason when something failed. It also sends general information such as how many times and how long the app was used, the device model, the OS and app versions, language and region, and time of day. The identifier for your device is turned into a value that cannot be reversed on the device before it is sent.</p>
+    <p>To improve the app, ShadowMate sends anonymous usage counts to the analytics service TelemetryDeck (Germany). Examples: a file was opened, a transcription was made, an A-B loop was set, the speaking pause was used, a practice comparison was made, a recording was saved (only a rough length range), a lesson was opened, a share card was made, the names of buttons that were used, the purchase screen was shown, the result of a purchase, and a short reason when something failed. It also sends general information such as how many times and how long the app was used, the device model, the OS and app versions, language and region, and time of day. The identifier for your device is turned into a value that cannot be reversed on the device before it is sent.</p>
     <p>We never send audio, video, transcripts, recordings of your voice, file names, your name, or your email address. We do not combine these counts with other information or use them for tracking. There is no account to sign up for.</p>
 
     <h2>Your audio and video files</h2>
@@ -25,8 +25,18 @@
     <p>On Android, the first time you transcribe, the app downloads the transcription data (a trained model) once from Hugging Face (huggingface.co). Only the usual connection information for a download is sent; your audio is never sent.</p>
     <p>New versions of the lessons (sample sentences, translations and audio) are downloaded from GitHub Pages (jumpei-kurata.github.io). Only the usual connection information for a download is sent.</p>
 
-    <h2>Microphone (practice recordings)</h2>
-    <p>The app records your voice only when you tap to repeat in practice. Recordings stay on your device and are used only to compare with the original and to check which words you said (with on-device transcription). They are never sent off your device. You can turn off microphone access at any time in your device's Settings.</p>
+    <h2>Voice and word data downloaded to your device</h2>
+    <p>The first time you make audio from English text, the app downloads the data for its English reading voice (about 92 MB) from GitHub Releases (github.com, the kokoro-onnx project). It asks first when you are not on Wi-Fi. Only the usual connection information for a download is sent; nothing of yours is sent. The voice then runs on your device.</p>
+    <p>Word meanings (long-press a word) are translated on your device, and the sentences and words you look up never leave it. On Android, Google's ML Kit downloads the translation data for each language (about 30 MB) when you are on Wi-Fi. On iPhone, Apple's Translation (iOS 18 or later) works on the device, and iOS may ask to download language data from Apple.</p>
+
+    <h2>Microphone (practice recordings and recording as a lesson)</h2>
+    <p>The app records your voice only when you tap to repeat in practice, or when you start "Record as a lesson" (recording a teacher, a friend or yourself on the spot). Recordings stay on your device and are used only to play back, to compare with the original, to turn into text, and to check which words you said (all with on-device transcription). They are never sent off your device. While recording, the app may show a small status on the lock screen or Dynamic Island (iPhone), or an ongoing notification (Android); these are made on your device. You can turn off microphone access at any time in your device's Settings.</p>
+
+    <h2>Widgets and notifications</h2>
+    <p>Home screen and lock screen widgets, Controls and the practice reminder are made and scheduled on your device. They use only what is already stored on your device (the file name, the current sentence, your streak), and no server is involved. The reminder is a notification on your device; you can turn it off in the app's Settings or your device's Settings.</p>
+
+    <h2>Share cards</h2>
+    <p>Progress cards are made on your device. An image leaves the app only when you tap Share and choose where to send or save it in your device's share sheet.</p>
 
     <h2>Advertising</h2>
     <p>For people who use the app for free, ShadowMate shows ads using Google AdMob. To deliver ads and measure how they perform, Google may collect information such as:</p>
@@ -45,7 +55,7 @@
     <p>Cancellations and refunds are handled by the store. On iPhone, you can cancel a subscription in Settings → your name → Subscriptions, and request a refund at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
 
     <h2>Settings and practice records</h2>
-    <p>Your playback position, A-B loops, speed, transcription results, settings, and practice streak are stored only on your device. They are never sent off your device and are deleted when you delete the app.</p>
+    <p>Your playback position, A-B loops, speed, transcription results, word list, settings, and practice streak are stored only on your device. They are never sent off your device and are deleted when you delete the app.</p>
 
     <h2>Children</h2>
     <p>The app only collects anonymous usage counts and does not collect any information that identifies a child.</p>
