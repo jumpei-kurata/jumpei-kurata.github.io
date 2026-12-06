@@ -27,10 +27,10 @@
     },
     {
       "locale": "fr-FR",
-      "rev": 4,
-      "file": "fr-FR.r4.json",
-      "sha256": "e41dbdb351f6a5eeeec9fec59d74b6eeaba9319d8fbe172841f9983268759765",
-      "bytes": 689565,
+      "rev": 5,
+      "file": "fr-FR.r5.json",
+      "sha256": "627170205dfab79dd15bc8d3b3c783f2aa7b10fa5ab93f8b417a54d340f3ffb1",
+      "bytes": 689577,
       "format": 1
     },
     {
