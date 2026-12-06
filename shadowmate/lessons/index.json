@@ -11,10 +11,10 @@
     },
     {
       "locale": "en-US",
-      "rev": 1,
-      "file": "en-US.r1.json",
-      "sha256": "f8aa7bc9bfa470f71e7508c6f488bedacd6f49162960e8f61655cce0fb09598f",
-      "bytes": 674234,
+      "rev": 2,
+      "file": "en-US.r2.json",
+      "sha256": "21e8ea6873c80e4765b8105d8f410a2f2d09cd761098cd2e561ad6fb8ae24eef",
+      "bytes": 674190,
       "format": 1
     },
     {
