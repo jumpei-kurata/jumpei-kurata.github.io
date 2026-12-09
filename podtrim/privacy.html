@@ -8,24 +8,24 @@
 </head>
 <body>
   <main>
-    <p class="nav"><a href="./">Back</a> · <a href="privacy-ja.html">日本語</a></p>
+    <p class="nav"><a href="en/">Back</a> · <a href="privacy-ja.html">日本語</a></p>
     <h1>Privacy Policy</h1>
-    <p>Last updated: November 21, 2026</p>
-    <p>This page explains how Podtrim, a podcast editing app for Mac, handles information. Recording, transcription and editing happen on your Mac. Podtrim sends nothing to the developer's servers.</p>
+    <p>Last updated: December 9, 2026</p>
+    <p>This page explains how Podtrim, a podcast editing app for Mac, handles information. Recording, transcription and editing happen on your Mac. Your recordings, transcripts and names are never sent to the developer. To improve the app, Podtrim sends only usage statistics (such as which features were used and how often). You can turn this off at any time.</p>
 
     <h2>Recordings, transcripts and edits</h2>
     <p>The recordings you add or record in Podtrim, the transcripts, your edits and the files you export stay on your Mac. Transcription also runs on your Mac. None of this is sent to the developer.</p>
 
     <h2>Microphone</h2>
-    <p>The microphone is used only while you record on the recording screen. You can turn off access at any time in System Settings → Privacy &amp; Security → Microphone.</p>
+    <p>The microphone is used only while the recording screen is open, to show the input level and to record. No sound is kept until you start recording. You can turn off access at any time in System Settings → Privacy &amp; Security → Microphone.</p>
 
     <h2>AI for show notes (only if you choose it)</h2>
-    <p>AI is off by default. Only if you choose an AI provider (Google Gemini, Anthropic Claude or OpenAI) in the AI settings, enter your own API key, and agree to what will be sent, Podtrim sends the following directly from your Mac to that provider when you click “Create”. When you click “Save”, or click “Create” before agreeing, Podtrim first shows a window with what will be sent and to whom:</p>
+    <p>AI is off by default. Only if you choose an AI provider (Google Gemini, Anthropic Claude or OpenAI) in the AI settings, enter your own API key, and agree to what will be sent, Podtrim sends the following directly from your Mac to that provider each time you click “Create” or “Create Again” for show notes. When you click “Save”, or click “Create” before agreeing, Podtrim first shows a window with what will be sent and to whom:</p>
     <ul>
       <li>the transcript text (which may include the words and names of the people you talked with)</li>
       <li>the show name, the episode name, your title preferences, today’s date and the next episode number</li>
     </ul>
-    <p>The audio itself is never sent. If the provider is busy, Podtrim may send the request again to the same provider. Requests are made with your own key under your agreement with that provider. The developer does not receive this content. The provider handles what you send under your agreement with it and its own terms. The developer never passes your information to any other company. For how each provider handles it, see their terms:</p>
+    <p>The audio itself is never sent. If the provider is busy, Podtrim may send the request again to the same provider. Requests are made with your own key under your agreement with that provider. The developer does not receive this content, and so never passes it to any other company. The provider handles what you send under your agreement with it and its own terms. For how each provider handles it, see their terms:</p>
     <ul>
       <li>Google (Gemini): <a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>. Content sent on the free tier is used by Google to improve its products and may be read by people. Google asks users not to submit personal information to the free tier. If that concerns you, use a paid tier, another provider, or turn AI off.</li>
       <li>Anthropic (Claude): <a href="https://www.anthropic.com/legal/commercial-terms">https://www.anthropic.com/legal/commercial-terms</a>. Anthropic states that it does not, by default, use content sent through its API to train its models (per its terms; this may change).</li>
@@ -36,35 +36,53 @@
 
     <h2>Other network access</h2>
     <ul>
-      <li>Transcription model: the first time you transcribe, Podtrim downloads the model (about 0.9 GB) once from Hugging Face (huggingface.co and its content delivery network). No recordings or text are sent.</li>
+      <li>Transcription model: the first time something is transcribed (usually when you create your first episode), Podtrim downloads the model (about 0.9 GB) once from Hugging Face (huggingface.co and its content delivery network). No recordings or text are sent.</li>
       <li>English filler model: the first time you search for fillers in an English episode, Podtrim downloads the model (about 0.95 GB) once from GitHub (github.com and its content delivery network). No recordings or text are sent.</li>
       <li>Show RSS feed: only if you enter an RSS URL in the show settings, Podtrim reads that feed to count the next episode number. Feeds whose URL starts with http are read without encryption.</li>
       <li>The app’s screen and its internal service talk to each other only inside your Mac (127.0.0.1). This does not connect to the internet or other devices.</li>
     </ul>
 
+    <h2>Usage statistics (you can turn them off)</h2>
+    <p>To improve the app, Podtrim sends usage statistics to Aptabase (an app analytics service, with data stored in the European Union). Only the following is sent:</p>
+    <ul>
+      <li>which buttons, switches, menu items and keyboard shortcuts were used, and how many times marks were removed or restored (names and counts)</li>
+      <li>the workflow: whether creating or realigning an episode, transcription, filler search, noise and other audio processing, export and show-notes creation finished or were canceled, how long they took, the episode’s length, number of speakers and language, the number of fillers found, and the settings you chose (export format, noise reduction strength, whether music was added, AI provider and so on)</li>
+      <li>the kind of problem when something fails (disk space, connection, could not start, or other) and which step it was</li>
+      <li>the number of episodes on your Mac, the versions of the app and its components, whether it is the App Store version, the macOS version, the chip type, and the app’s and the Mac’s language</li>
+      <li>the date and time, and a number created anew each time you use the app</li>
+      <li>your approximate country and region (derived by Aptabase from where the data arrives)</li>
+    </ul>
+    <p>Recordings, transcript text, the names of people, shows and episodes, file names and locations, API keys, email addresses and error messages are never sent. Aptabase does not store IP addresses and recreates the identifier it uses to count the same Mac every day, so it cannot tell who you are.</p>
+    <p>These statistics are used only to improve the app. The developer never passes them to anyone other than Aptabase. Aptabase holds them on the developer’s behalf and gives them the same or equal protection as this policy (Aptabase’s terms: <a href="https://aptabase.com/legal/privacy">https://aptabase.com/legal/privacy</a>, <a href="https://aptabase.com/legal/dpa">https://aptabase.com/legal/dpa</a>). Aptabase keeps them for up to 5 years. Because they cannot be tied to a person, one person’s data cannot be picked out and deleted.</p>
+    <p>To stop sending them, uncheck “Send Usage Statistics” in the “Podtrim” menu at the top left of the screen. Statistics that have not been sent yet are deleted, and nothing is sent after that.</p>
+
     <h2>What is stored on your Mac, and how to delete it</h2>
     <ul>
-      <li>Episodes (cuts, waveforms, transcripts, show-note drafts and so on): “Delete Episodes…” moves them to the Trash.</li>
+      <li>Episodes (copies of the voices, cuts, waveforms, transcripts, show-note drafts and so on): “Delete Episodes…” moves them to the Trash.</li>
+      <li>Recordings made in Podtrim: the Trash button on the recording screen moves them to the Trash. They stay when you delete an episode.</li>
+      <li>Copies of the recordings you chose when creating an episode: once no episode uses them, they are deleted the next time you open Podtrim.</li>
       <li>Settings and API keys: the key can be deleted with “Delete Selected AI's Key” in AI Settings. This also withdraws your consent for that provider.</li>
       <li>The transcription model, the English filler model and the app log are kept in the app’s own storage.</li>
+      <li>Usage statistics not sent yet are kept in the app’s own storage and deleted once sent. Unchecking “Send Usage Statistics” deletes them.</li>
     </ul>
-    <p>After you delete Podtrim, its data container (in your home folder → Library → Containers) may remain. To remove everything, move it to the Trash as well.</p>
+    <p>After you delete Podtrim, its data container (in your home folder → Library → Containers) may remain. To remove everything, move it to the Trash as well. Your episodes and recordings go with it, so export anything you want to keep first.</p>
 
-    <h2>Analytics, ads and tracking</h2>
-    <p>Podtrim does not use analytics tools, advertising or tracking across other companies’ apps or websites.</p>
+    <h2>Ads and tracking</h2>
+    <p>Podtrim does not use advertising or tracking across other companies’ apps or websites. The usage statistics described above are not used for tracking.</p>
 
     <h2>Purchases</h2>
     <p>Purchases and refunds are handled by Apple (App Store). The developer does not receive your payment details or Apple Account information. You can request a refund at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
 
     <h2>Information the developer receives</h2>
-    <p>The developer never receives your name, email address, recordings or transcripts, with two exceptions:</p>
+    <p>Unless you write them in the feedback form, the developer never receives your name, email address, recordings or transcripts. Besides the usage statistics above, the developer receives only these three things:</p>
     <ul>
       <li>What you send through the feedback form (your message, the app and macOS versions, any diagnostic information you paste, and a reply address if you give one). The form is a Google Form. It is used only to reply to you and to improve the app. To have it deleted, ask through the form.</li>
       <li>Crash reports from Macs whose settings allow sharing with app developers (delivered by Apple). They are used only to fix problems.</li>
+      <li>Totals such as the number of App Store sales and downloads (shown by Apple in a form that does not identify anyone).</li>
     </ul>
 
     <h2>Children</h2>
-    <p>The developer does not collect information from anyone, including children. When you use AI, what is sent goes directly from your Mac to the provider you chose, as described above.</p>
+    <p>The developer does not collect information that identifies anyone, such as names or email addresses, including from children. Usage statistics are collected in a form that cannot be tied to a person, as described above. When you use AI, what is sent goes directly from your Mac to the provider you chose, as described above.</p>
 
     <h2>Changes</h2>
     <p>When this policy changes, this page will be updated along with the date above.</p>
