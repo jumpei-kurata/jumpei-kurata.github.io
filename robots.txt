@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jumpei-kurata.github.io/japanese-with-family/sitemap.xml
