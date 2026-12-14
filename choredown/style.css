@@ -3,6 +3,7 @@
   --text: #231a2e;
   --muted: #5c5266;
   --accent: #c2410c;
+  --card: #fdebd3;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -11,6 +12,7 @@
     --text: #fbf4ea;
     --muted: #b8aec2;
     --accent: #ff9c80;
+    --card: #241c2e;
   }
 }
 
@@ -36,3 +38,9 @@ li { color: var(--muted); }
 a { color: var(--accent); word-break: break-all; }
 
 .nav { font-size: 15px; }
+
+.app { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+.app img { width: 72px; height: 72px; border-radius: 16px; }
+.app h1 { margin: 0; }
+.card { background: var(--card); border-radius: 16px; padding: 16px 20px; margin: 16px 0; }
+.card p { margin: 0; }
