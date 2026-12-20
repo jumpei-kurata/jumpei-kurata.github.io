@@ -12,11 +12,11 @@
     <h1>オープンソースの部品と元のコード</h1>
 
     <p>Podtrim 1.0.0 には、LGPL（GNU Lesser General Public License）の部品が入っています。部品ごとの元のコードの置き場を、下に書きます。</p>
-    <p>This software uses code of <a href="https://ffmpeg.org">FFmpeg</a> licensed under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPLv2.1</a> and its source can be downloaded <a href="https://github.com/jumpei-kurata/jumpei-kurata.github.io/releases/tag/podtrim-lgpl-1">here</a>.</p>
+    <p>This software uses code of <a href="https://ffmpeg.org">FFmpeg</a> licensed under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPLv2.1</a> and its source can be downloaded <a href="https://github.com/jumpei-kurata/jumpei-kurata.github.io/releases/tag/podtrim-lgpl-2">here</a>.</p>
 
     <h2>元のコードの置き場</h2>
     <div class="card">
-      <p>GitHub の Release <a href="https://github.com/jumpei-kurata/jumpei-kurata.github.io/releases/tag/podtrim-lgpl-1">podtrim-lgpl-1</a> に、アプリの ffmpeg の元のコードと組み方、Chromium の FFmpeg と libusb の元のコードを、指紋の一覧 SHA256SUMS と一緒に置いています。アプリの ffmpeg の分は、アプリの中の Podtrim.app/Contents/Resources/licenses/source にも入っています。</p>
+      <p>GitHub の Release <a href="https://github.com/jumpei-kurata/jumpei-kurata.github.io/releases/tag/podtrim-lgpl-2">podtrim-lgpl-2</a> に、アプリの ffmpeg の元のコードと組み方、Chromium の FFmpeg と libusb の元のコードを、指紋の一覧 SHA256SUMS と一緒に置いています。アプリの ffmpeg の分は、アプリの中の Podtrim.app/Contents/Resources/licenses/source にも入っています。</p>
     </div>
 
     <h2>アプリの中の ffmpeg・ffprobe</h2>
@@ -40,17 +40,17 @@
 --extra-libs=-lmpg123</pre>
 
     <h2>Electron の中の部品</h2>
-    <p>Podtrim.app/Contents/Frameworks は、Electron 44.9.3（Chromium 152.0.7977.167）の公式の配布物で、手を加えていません。LGPL の部品は次の3つです。</p>
+    <p>Podtrim.app/Contents/Frameworks は、Electron 44.12.2（Chromium 152.0.7977.169）の公式の配布物で、Electron の切り替え（fuse）の字を書き換えた他は手を加えていません。LGPL の部品は次の3つです。</p>
     <ul>
-      <li>FFmpeg（Chromium の物・libffmpeg.dylib）<br>公式: <a href="https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/2b68d2babae73714846961fb0ee47e3b3d2e39a9">chromium/third_party/ffmpeg の 2b68d2babae73714846961fb0ee47e3b3d2e39a9</a> と、Electron の直し <a href="https://github.com/electron/electron/blob/v44.9.3/patches/ffmpeg/link_with_loader_path.patch">link_with_loader_path.patch</a><br>Release の写しの SHA-256: <code>02a96e7b62280c5c004a64fcb02e75d0726f6c512930cae6e14cb422fc32f6e2</code></li>
-      <li>libusb 1.0.17（Electron Framework の中）<br>公式: <a href="https://chromium.googlesource.com/chromium/src/+/refs/tags/152.0.7977.167/third_party/libusb">Chromium 152.0.7977.167 の third_party/libusb</a><br>Release の写しの SHA-256: <code>487456bd30ea05c096a16d4b73c84ba9521c6b9b07a6b8c396ac2beb9b1518a4</code></li>
-      <li>WebKit から来た部分（Electron Framework の中）<br>公式: <a href="https://github.com/electron/electron/tree/v44.9.3">Electron v44.9.3</a> と <a href="https://chromium.googlesource.com/chromium/src/+/refs/tags/152.0.7977.167">Chromium 152.0.7977.167</a></li>
+      <li>FFmpeg（Chromium の物・libffmpeg.dylib）<br>公式: <a href="https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/2b68d2babae73714846961fb0ee47e3b3d2e39a9">chromium/third_party/ffmpeg の 2b68d2babae73714846961fb0ee47e3b3d2e39a9</a> と、Electron の直し（<a href="https://github.com/electron/electron/blob/v44.12.2/patches/ffmpeg/link_with_loader_path.patch">link_with_loader_path.patch</a>・<a href="https://github.com/electron/electron/blob/v44.12.2/patches/ffmpeg/avcodec_h264_slice_reset_next_output_pic.patch">avcodec_h264_slice_reset_next_output_pic.patch</a>・<a href="https://github.com/electron/electron/blob/v44.12.2/patches/ffmpeg/avformat_mov_keep_frag_index_current_on_its_fragment_in.patch">avformat_mov_keep_frag_index_current_on_its_fragment_in.patch</a>・<a href="https://github.com/electron/electron/blob/v44.12.2/patches/ffmpeg/avformat_mov_zero_uninitialized_tts_data_realloc_slack.patch">avformat_mov_zero_uninitialized_tts_data_realloc_slack.patch</a>・<a href="https://github.com/electron/electron/blob/v44.12.2/patches/ffmpeg/cherry-pick-42a2a7a2b2ce.patch">cherry-pick-42a2a7a2b2ce.patch</a>）<br>Release の写しの SHA-256: <code>02a96e7b62280c5c004a64fcb02e75d0726f6c512930cae6e14cb422fc32f6e2</code></li>
+      <li>libusb 1.0.17（Electron Framework の中）<br>公式: <a href="https://chromium.googlesource.com/chromium/src/+/refs/tags/152.0.7977.169/third_party/libusb">Chromium 152.0.7977.169 の third_party/libusb</a><br>Release の写しの SHA-256: <code>8ccfa66923e9e164fafb9305ab88f2414c4c7fe64947af8b687cd60b0463f083</code></li>
+      <li>WebKit から来た部分（Electron Framework の中）<br>公式: <a href="https://github.com/electron/electron/tree/v44.12.2">Electron v44.12.2</a> と <a href="https://chromium.googlesource.com/chromium/src/+/refs/tags/152.0.7977.169">Chromium 152.0.7977.169</a></li>
     </ul>
     <p>WebKit の部分は大きいので、Release には置いていません。上の公式の置き場から落とせます。</p>
 
     <h2>MPL 2.0 の部品</h2>
     <ul>
-      <li>symphonia ほか（Electron Framework の中）<br>公式: <a href="https://chromium.googlesource.com/chromium/src/+/refs/tags/152.0.7977.167/third_party/rust/chromium_crates_io/vendor">Chromium 152.0.7977.167 の third_party/rust</a></li>
+      <li>symphonia ほか（Electron Framework の中）<br>公式: <a href="https://chromium.googlesource.com/chromium/src/+/refs/tags/152.0.7977.169/third_party/rust/chromium_crates_io/vendor">Chromium 152.0.7977.169 の third_party/rust</a></li>
       <li>Eigen（ONNX Runtime 1.31.0 の中）<br>公式: <a href="https://github.com/eigen-mirror/eigen/tree/1d8b82b0740839c0de7f1242a3585e3390ff5f33">eigen-mirror の 1d8b82b0740839c0de7f1242a3585e3390ff5f33</a></li>
       <li>Eigen 5.0.1（sherpa-onnx 2.0.2 の中）<br>公式: <a href="https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz">eigen-5.0.1.tar.gz</a></li>
     </ul>
@@ -61,9 +61,9 @@
     <h2 id="en">Open source components</h2>
     <p>Podtrim 1.0.0 includes components licensed under the GNU Lesser General Public License (LGPL).</p>
     <ul>
-      <li>Podtrim.app/Contents/Resources/bin/ffmpeg and ffprobe: FFmpeg 9.0.2 (LGPL 2.1 or later), statically linked with LAME 4.0 (LGPL 2 or later) and mpg123 1.33.7 (LGPL 2.1), all unmodified. Their source code, build-ffmpeg.sh and BUILD.txt are in the GitHub release <a href="https://github.com/jumpei-kurata/jumpei-kurata.github.io/releases/tag/podtrim-lgpl-1">podtrim-lgpl-1</a> and in Podtrim.app/Contents/Resources/licenses/source.</li>
-      <li>Podtrim.app/Contents/Frameworks: the unmodified official build of Electron 44.9.3 (Chromium 152.0.7977.167). Its LGPL parts are Chromium's FFmpeg in libffmpeg.dylib and libusb 1.0.17, whose source is in the release, and the WebKit-derived code in Electron Framework, whose source is in Electron v44.9.3 and Chromium 152.0.7977.167.</li>
-      <li>MPL 2.0 parts: symphonia and others in Electron Framework, whose source is in Chromium 152.0.7977.167, Eigen in ONNX Runtime 1.31.0, whose source is in eigen-mirror 1d8b82b0740839c0de7f1242a3585e3390ff5f33, and Eigen 5.0.1 in sherpa-onnx 2.0.2, whose source is <a href="https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz">eigen-5.0.1.tar.gz</a>.</li>
+      <li>Podtrim.app/Contents/Resources/bin/ffmpeg and ffprobe: FFmpeg 9.0.2 (LGPL 2.1 or later), statically linked with LAME 4.0 (LGPL 2 or later) and mpg123 1.33.7 (LGPL 2.1), all unmodified. Their source code, build-ffmpeg.sh and BUILD.txt are in the GitHub release <a href="https://github.com/jumpei-kurata/jumpei-kurata.github.io/releases/tag/podtrim-lgpl-2">podtrim-lgpl-2</a> and in Podtrim.app/Contents/Resources/licenses/source.</li>
+      <li>Podtrim.app/Contents/Frameworks: the official build of Electron 44.12.2 (Chromium 152.0.7977.169), unmodified except for its fuse settings. Its LGPL parts are Chromium's FFmpeg in libffmpeg.dylib and libusb 1.0.17, whose source is in the release, and the WebKit-derived code in Electron Framework, whose source is in Electron v44.12.2 and Chromium 152.0.7977.169.</li>
+      <li>MPL 2.0 parts: symphonia and others in Electron Framework, whose source is in Chromium 152.0.7977.169, Eigen in ONNX Runtime 1.31.0, whose source is in eigen-mirror 1d8b82b0740839c0de7f1242a3585e3390ff5f33, and Eigen 5.0.1 in sherpa-onnx 2.0.2, whose source is <a href="https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz">eigen-5.0.1.tar.gz</a>.</li>
     </ul>
     <p>To request a copy of the source code, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeKt8kMfRUFj1Lt2yUYSc0Fp2x49Qo1HZOCc7YqnYhXCltG_Q/viewform">feedback form</a>. This offer is valid for three years after we last distribute this version.</p>
   </main>
