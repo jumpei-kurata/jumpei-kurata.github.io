@@ -26,8 +26,10 @@ header { position: relative; z-index: 1; height: 84px; display: flex; align-item
 .brand i { font-style: normal; animation: caret 1.2s steps(1) infinite; }
 @keyframes caret { 50% { opacity: .15; } }
 header a { color: inherit; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
-#hero { display: block; width: 100%; max-width: 1240px; height: calc(min(56vw, 520px) + 84px); margin: -84px auto 0; touch-action: pan-y; }
-.flat #hero { display: none; }
+.hero { position: relative; width: 100%; max-width: 1240px; height: calc(min(56vw, 520px) + 84px); margin: -84px auto 0; }
+.hero canvas, .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poster { object-fit: contain; }
+#hero { opacity: 0; touch-action: pan-y; } .ready #hero { opacity: 1; } .ready .poster { visibility: hidden; }
 h1 { margin: 28px 0 88px; text-align: center; font: 900 clamp(32px, 4.6vw, 58px)/1.02 "Anybody", "Arial Black", sans-serif; font-stretch: 112%; letter-spacing: -.02em; text-wrap: balance; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 36px; margin: 0; padding: 0; list-style: none; }
 .app { display: block; color: inherit; text-decoration: none; border-radius: 40px; }
@@ -43,7 +45,7 @@ footer { padding-bottom: 40px !important; display: flex; flex-wrap: wrap; justif
 footer a { color: inherit; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 3px; }
 @media (max-width: 760px) {
   .wrap { padding: 0 20px; } header { height: 64px; }
-  #hero { height: calc(min(92vw, 460px) + 64px); margin-top: -64px; }
+  .hero { height: calc(min(92vw, 460px) + 64px); margin-top: -64px; }
   h1 { margin: 12px 0 48px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 34px 16px; }
   .app b { font-size: 18px; margin-top: 12px; } .app span.line { font-size: 15px; line-height: 1.32; }
@@ -58,16 +60,19 @@ footer a { color: inherit; min-height: 44px; display: inline-flex; align-items: 
   <a href="https://apps.apple.com/us/developer/jumpei-kurata/id6818703253">App Store</a>
 </header>
 <main>
-  <canvas id="hero" aria-hidden="true"></canvas>
+  <div class="hero" aria-hidden="true">
+    <picture><source media="(max-width: 574px)" srcset="home/img/hero-phone.webp"><img class="poster" src="home/img/hero.webp" alt="" fetchpriority="high"></picture>
+    <canvas id="hero"></canvas>
+  </div>
   <div class="wrap">
     <h1>I make small iPhone apps.</h1>
     <ul class="grid">
-      <li><a class="app" data-toy="mate" style="--bg:#ffe6d6" href="https://apps.apple.com/app/apple-store/id6838230198?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/mate.jpg" alt=""><canvas aria-hidden="true"></canvas></span><b>ShadowMate</b><span class="line">Copy native speech, one sentence at a time.</span></a></li>
-      <li><a class="app" data-toy="replay" style="--bg:#d9f7ec" href="https://apps.apple.com/app/apple-store/id6819879439?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/replay.jpg" alt=""><canvas aria-hidden="true"></canvas></span><b>ReplayClip</b><span class="line">Turn around and watch the move you just did.</span></a></li>
-      <li><a class="app" data-toy="wave" style="--bg:#eae4fb" href="https://apps.apple.com/app/apple-store/id6844845463?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/wave.jpg" alt=""><canvas aria-hidden="true"></canvas></span><b>Waverow</b><span class="line">Slow a song down and loop the hard part.</span></a></li>
-      <li><a class="app" data-toy="chore" style="--bg:#fff0c9" href="https://apps.apple.com/app/apple-store/id6846169374?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/chore.jpg" alt=""><canvas aria-hidden="true"></canvas></span><b>Choredown</b><span class="line">Bid on the chores nobody wants.</span></a></li>
-      <li><a class="app" data-toy="night" style="--bg:#dde3fb" href="https://apps.apple.com/app/apple-store/id6845620733?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/night.jpg" alt=""><canvas aria-hidden="true"></canvas></span><b>Overnights</b><span class="line">Count the nights your child stays with you.</span></a></li>
-      <li><a class="app" data-toy="calc" style="--bg:#e9ecef" href="https://apps.apple.com/app/apple-store/id6818703251?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/calc.jpg" alt=""><canvas aria-hidden="true"></canvas></span><b>NoEquals</b><span class="line">Say the math and see the answer.</span></a></li>
+      <li><a class="app" data-toy="mate" style="--bg:#ffe6d6" href="https://apps.apple.com/app/apple-store/id6838230198?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/mate.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>ShadowMate</b><span class="line">Copy native speech, one sentence at a time.</span></a></li>
+      <li><a class="app" data-toy="replay" style="--bg:#d9f7ec" href="https://apps.apple.com/app/apple-store/id6819879439?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/replay.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>ReplayClip</b><span class="line">Turn around and watch the move you just did.</span></a></li>
+      <li><a class="app" data-toy="wave" style="--bg:#eae4fb" href="https://apps.apple.com/app/apple-store/id6844845463?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/wave.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>Waverow</b><span class="line">Slow a song down and loop the hard part.</span></a></li>
+      <li><a class="app" data-toy="chore" style="--bg:#fff0c9" href="https://apps.apple.com/app/apple-store/id6846169374?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/chore.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>Choredown</b><span class="line">Bid on the chores nobody wants.</span></a></li>
+      <li><a class="app" data-toy="night" style="--bg:#dde3fb" href="https://apps.apple.com/app/apple-store/id6845620733?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/night.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>Overnights</b><span class="line">Count the nights your child stays with you.</span></a></li>
+      <li><a class="app" data-toy="calc" style="--bg:#e9ecef" href="https://apps.apple.com/app/apple-store/id6818703251?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/calc.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>NoEquals</b><span class="line">Say the math and see the answer.</span></a></li>
     </ul>
   </div>
 </main>
@@ -84,6 +89,6 @@ footer a { color: inherit; min-height: 44px; display: inline-flex; align-items: 
 // どこから来たかを App Store の計測に分ける: /?from=x なら ct=apploverx
 { const f = new URLSearchParams(location.search).get('from'); if (/^[a-z]{1,12}$/.test(f)) for (const a of document.querySelectorAll('.app')) a.href = a.href.replace('ct=applover', 'ct=applover' + f); }
 </script>
-<script src="home/toys.min.js"></script>
+<script src="home/toys.min.js" defer></script>
 </body>
 </html>

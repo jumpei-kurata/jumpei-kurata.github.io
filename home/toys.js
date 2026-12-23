@@ -121,17 +121,18 @@ const stage = (renderer, size) => {
 
 const hero = document.getElementById('hero'), list = [...document.querySelectorAll('.app')];
 const frames = [];
+let begin; // 最初の 1 コマは、先に出ている止まった絵と同じ姿にする
 try {
   // ── 上の大きい絵: 6 つが床に立っている。触ると跳ねて 1 回転する
   const r = new THREE.WebGLRenderer({ canvas: hero, antialias: true, alpha: true }), scene = stage(r, 2048), cam = new THREE.PerspectiveCamera(24, 1, .1, 60);
   // [x, 奥行き, 大きさ, 向き]
   const wide = { wave: [-.95, -1.5, 1.5, .06], night: [2.35, -1.7, 1.42, -.12], mate: [-3.55, .1, 1.12, .3], replay: [-.75, 1.1, .62, .12], chore: [4.15, .3, .98, -.3], calc: [1.55, .9, .64, -.2] };
   const tall = { wave: [-.72, -2.6, 1.3, .06], night: [1.7, -2.4, 1.12, -.2], mate: [-1.5, .1, .98, .25], replay: [.5, 1.3, .56, .1], chore: [1.75, .3, .78, -.3], calc: [-.25, 2.5, .44, .1] };
-  const toys = Object.keys(wide).map((k, i) => { const g = new THREE.Group(), o = make[k](); g.add(o); scene.add(g); return { k, g, o, jump: still ? -1 : -.18 * i - .1, base: 0, drop: true }; });
+  const toys = Object.keys(wide).map((k, i) => { const g = new THREE.Group(), o = make[k](); g.add(o); scene.add(g); return { k, g, o, jump: still ? -1 : -.35 - .11 * i, base: 0 }; });
   let lay;
   const size = () => {
     // 上の帯の裏まで描いて、跳ねた時に切れないようにする
-    const w = hero.clientWidth, full = hero.clientHeight, lift = -parseFloat(getComputedStyle(hero).marginTop), h = full - lift; lay = w / h > 1.25 ? wide : tall;
+    const w = hero.clientWidth, full = hero.clientHeight, lift = -parseFloat(getComputedStyle(hero.parentElement).marginTop), h = full - lift; lay = w / h > 1.25 ? wide : tall;
     r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(w, full, false); cam.aspect = w / h; cam.setViewOffset(w, h, 0, -lift, w, full);
     const half = lay === wide ? 5.55 : 2.92, top = lay === wide ? 2.35 : 2.3;
     const dist = Math.max(half / (Math.tan(12 * Math.PI / 180) * cam.aspect), top / Math.tan(12 * Math.PI / 180));
@@ -145,7 +146,7 @@ try {
     ray.setFromCamera(m, cam); const hit = ray.intersectObjects(toys.map(t => t.g))[0]; if (!hit) return null;
     return toys.find(t => { let o = hit.object; while (o) { if (o === t.g) return true; o = o.parent; } });
   };
-  const hop = t => { if (t && !still && (t.jump < -.5 || t.jump > .85)) { t.jump = 0; t.drop = false; } };
+  const hop = t => { if (t && !still && (t.jump < -.5 || t.jump > .85)) t.jump = 0; };
   let over;
   hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const t = pick(e); if (t !== over) hop(t); over = t; });
   hero.addEventListener('click', e => hop(pick(e)));
@@ -156,10 +157,7 @@ try {
       let up = 0, turn = 0, sq = 1;
       if (y.jump !== -1) {
         y.jump += dt; const j = y.jump;
-        if (y.drop) { // 最初に上から落ちてくる
-          if (j < 0) up = 9; else if (j < .5) up = 9 * (1 - (j / .5) ** 2); else if (j < .85) up = Math.sin((j - .5) / .35 * Math.PI) * .5;
-          if (j >= .5 && j < .62) sq = .88;
-        } else if (j < .75) { const p = j / .75; up = Math.sin(p * Math.PI) * .85; turn = (1 - (1 - p) ** 3) * Math.PI * 2; }
+        if (j < 0) { /* 自分の番を待つ */ } else if (j < .75) { const p = j / .75; up = Math.sin(p * Math.PI) * .85; turn = (1 - (1 - p) ** 3) * Math.PI * 2; }
         else if (j < .88) sq = 1 - .12 * Math.sin((j - .75) / .13 * Math.PI);
       }
       y.g.position.y = up; y.g.rotation.y = y.base + turn + lx * .22; y.o.scale.set(1 + (1 - sq) * .5, sq, 1 + (1 - sq) * .5);
@@ -168,28 +166,29 @@ try {
     r.render(scene, cam);
   } });
 
-  // ── 下の一覧: 1 つの描く道具で 6 枚を順に描いて、それぞれの紙へ写す
-  const S = 640, r2 = new THREE.WebGLRenderer({ antialias: true, alpha: true }), sc = stage(r2, 1024), c2 = new THREE.PerspectiveCamera(22, 1, .1, 40);
+  // ── 下の一覧: 上が動き出してから用意する。1 つの描く道具で 6 枚を順に描いて、それぞれの紙へ写す
+  const tiles = async () => {
+  const S = innerWidth < 760 ? 420 : 640, r2 = new THREE.WebGLRenderer({ antialias: true, alpha: true }), sc = stage(r2, 1024), c2 = new THREE.PerspectiveCamera(22, 1, .1, 40);
   r2.setPixelRatio(1); r2.setSize(S, S, false); c2.position.set(0, 2.9, 9); c2.lookAt(0, .92, 0);
   const all = list.map(a => {
-    const k = a.dataset.toy, o = make[k](), cv = a.querySelector('canvas'), x = cv.getContext('2d'); cv.width = cv.height = S; o.visible = false;
-    o.scale.setScalar({ wave: .94, chore: 1.06, night: 1.08 }[k] ?? 1); sc.add(o);
-    const it = { el: cv, hot: 0, spin: 0 }; a.addEventListener('pointerenter', () => it.hot = 1); a.addEventListener('pointerleave', () => it.hot = 0); a.addEventListener('focus', () => it.hot = 1); a.addEventListener('blur', () => it.hot = 0);
+    const k = a.dataset.toy, o = make[k](), cv = a.querySelector('canvas'), x = cv.getContext('2d'); cv.width = cv.height = S;
+    o.scale.setScalar({ wave: .94, chore: 1.06, night: 1.08 }[k] ?? 1); sc.add(o); o.visible = true;
+    const it = { el: cv, hot: 0, spin: 0, hide: () => { o.visible = false; } }; a.addEventListener('pointerenter', () => it.hot = 1); a.addEventListener('pointerleave', () => it.hot = 0); a.addEventListener('focus', () => it.hot = 1); a.addEventListener('blur', () => it.hot = 0);
     it.draw = (t, dt) => {
       it.spin += (it.hot - it.spin) * Math.min(1, dt * 6);
       o.visible = true; o.rotation.y = -.32 + it.spin * .75 + (still ? 0 : Math.sin(t * .7) * .07); o.position.y = it.spin * .16; o.userData.tick(t);
-      r2.render(sc, c2); o.visible = false; x.clearRect(0, 0, S, S); x.drawImage(r2.domElement, 0, 0);
+      r2.render(sc, c2); o.visible = false; x.clearRect(0, 0, S, S); x.drawImage(r2.domElement, 0, 0); a.classList.add('live');
     };
-    a.classList.add('live');
     return it;
   });
-  frames.push(...all);
+  await r2.compileAsync(sc, c2); all.forEach(f => f.hide());
+  frames.push(...all); all.forEach(f => io.observe(f.el));
+  };
 
   // 見えている物だけ描く
   const io = new IntersectionObserver(es => es.forEach(e => { frames.find(f => f.el === e.target).on = e.isIntersecting; }), { rootMargin: '80px' });
   frames.forEach(f => io.observe(f.el));
-  let last = performance.now();
-  const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; for (const f of frames) if (f.on) f.draw(still ? .4 : now / 1000, dt); requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
-  document.documentElement.classList.add('ready');
+  let last = 0;
+  const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; for (const f of frames) if (f.on) f.draw(still ? 0 : (now - (begin ??= now)) / 1000, dt); document.documentElement.classList.add('ready'); requestAnimationFrame(loop); };
+  r.compileAsync(scene, cam).then(() => { requestAnimationFrame(n => { last = n; loop(n); }); setTimeout(tiles, 700); });
 } catch (e) { console.warn('3D が使えないのでアイコンのまま', e); document.documentElement.classList.add('flat'); }
