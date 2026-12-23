@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://jumpei-kurata.github.io/japanese-with-family/sitemap.xml
+Sitemap: https://jumpei-kurata.github.io/overnights/sitemap.xml
